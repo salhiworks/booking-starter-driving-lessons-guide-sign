@@ -1,0 +1,337 @@
+/*
+ * Slow Lane Driving Lessons — design tokens (Guide Sign).
+ * The ONLY file with raw colours, fonts, sizes and spacing.
+ *
+ * The idea: wayfinding. A quiet street on an overcast afternoon, seen by a learner: pale concrete,
+ * dark asphalt, painted lines, and the green guide signs that tell you what comes next — calmly, well
+ * before you get there. Two fields carry the page: CONCRETE (warm pale grey, the reading pages, with a
+ * deeper CURB panel) and ASPHALT (a deep blue-black band: the route, the footer, the booking sheet's
+ * header). One accent, owner-editable — GUIDE-SIGN GREEN — is a DEEP colour that carries white text:
+ * every main button, the signs (the name sign, the gantry over the first photo, the exit tab on every
+ * section, the arrows of the lessons), the chosen answer and the chosen time. LINE YELLOW is fixed and
+ * lives only on asphalt (the route, emphasised words on the dark bands).
+ *
+ * Type: Overpass — the open-source interpretation of the US highway lettering — for headings, reading
+ * text and every figure; Overpass Mono for the small labels (exit tabs, kinds, captions, the map).
+ *
+ * Token names are shared with the other Niche Pack starters (so booking.css reads the same
+ * everywhere); the comments say what each one is here.
+ */
+:root {
+  /* ── Colour ─────────────────────────────────────────────── */
+  --paper: #efede7;          /* concrete — the reading pages */
+  --paper-2: #e3e0d7;        /* curb: quiet panels */
+  --raised: #fbfaf7;         /* inputs, the booking sheet, the route card */
+  --oat: #e8e5dd;            /* the booking summary */
+  --oat-deep: #d8d4c9;       /* frames while loading, skeletons */
+  --sage-100: #ecebe5;       /* quiet highlights */
+  --sage-200: #dfeae3;       /* tags, done steps */
+  --rule: #cfcbc0;           /* hairlines (decorative) */
+  --line-input: #63676a;     /* input and icon-button borders (≥ 3:1 on concrete and white) */
+  --line-soft: #a3a5a3;      /* borders of choice buttons named by their own text */
+  --mark: #1f7a4d;           /* the "open" dot (≥ 3:1) */
+  --ink: #15191c;            /* asphalt ink — 16:1 on concrete */
+  --ink-soft: #2a2f33;       /* reading text — 12.6:1 */
+  --muted: #555a5e;          /* secondary text — 6.3:1 on concrete, 5.6:1 on curb */
+  --clay: #b0281c;           /* errors only (with words, never colour alone) */
+  --honey-wash: #efede7;
+  --scrim: rgb(21 25 28 / 0.1);
+  --veil: rgb(14 18 21 / 0.62); /* the page behind the booking sheet */
+  --clay-wash: color-mix(in oklab, var(--clay) 6%, var(--raised));
+  --mark-halo: color-mix(in oklab, var(--mark) 22%, transparent);
+
+  /* Emphasised words on concrete follow the sign colour (display sizes only). */
+  --grass: var(--accent);
+
+  /* Asphalt: the deep band (fixed) — the route, the footer, the booking sheet's header. */
+  --spruce: #1d2327;
+  --spruce-2: #262d32;
+  --spruce-3: #323a40;
+  --on-spruce: #f1f0ec;      /* 14.6:1 */
+  --on-spruce-soft: #c9cdcf; /* 10.5:1 */
+  --on-spruce-faint: #a3a9ad; /* 7:1 */
+  --spruce-line: rgb(241 240 236 / 0.16);
+  --chalk-line: rgb(241 240 236 / 0.5); /* painted lane lines (decorative) */
+  /* Line yellow: painted centre lines; on asphalt only (route, emphasised words) — 10.4:1 on asphalt. */
+  --line-yellow: #f2c230;
+  /* The map on the asphalt band. */
+  --map-street: #3a4248;
+  --map-block: #262d32;
+  --map-park: #2b3a31;
+  --map-lot: #30383e;
+  --map-ink: #8c9399;
+
+  /* Kept for the shared booking styles. */
+  --skin: var(--paper-2);
+  --skin-2: var(--oat-deep);
+  --on-skin: var(--ink);
+  --on-skin-soft: var(--muted);
+  --skin-line: rgb(21 25 28 / 0.14);
+  --birch: var(--paper-2);
+  --birch-deep: var(--oat-deep);
+  --on-birch: var(--ink);
+  --on-birch-soft: var(--muted);
+  --lime: var(--paper-2);
+  --night: var(--spruce);
+  --night-2: var(--spruce-2);
+  --on-night: var(--on-spruce);
+  --on-night-soft: var(--on-spruce-soft);
+  --on-night-faint: var(--on-spruce-faint);
+  --night-line: var(--spruce-line);
+  --field: var(--spruce);
+  --on-field: var(--on-spruce);
+  --tracing: rgb(239 237 231 / 0.88);
+  --tracing-solid: #efede7;
+  --tracing-edge: rgb(21 25 28 / 0.08);
+  --tracing-blur: 12px;
+
+  /* The booking sheet's header and the shared dark pieces: asphalt (booking.css reads "forest"). */
+  --forest: var(--spruce);
+  --forest-2: var(--spruce-2);
+  --forest-3: var(--spruce-3);
+  --on-forest: var(--on-spruce);
+  --on-forest-soft: var(--on-spruce-soft);
+  --on-forest-faint: var(--on-spruce-faint);
+  --forest-line: rgb(241 240 236 / 0.22);
+  --forest-line-strong: rgb(241 240 236 / 0.55);
+  --light: #ffffff;
+
+  /* Owner-editable (brand.accent) — set on <html> at run time: guide-sign green.
+     A DEEP colour that carries white text (the editor checks any new colour at 4.5:1 against white):
+     main buttons, every sign, the chosen answer and lesson, selected times and days, emphasised words
+     on concrete. On asphalt the emphasised words are line yellow instead. */
+  --accent: #00694a;         /* guide-sign green — white on it 6.6:1; as text on concrete 5.9:1 */
+  --accent-strong: color-mix(in oklab, var(--accent) 86%, #000);
+  --accent-deep: color-mix(in oklab, var(--accent) 60%, #000);
+  --accent-tint: color-mix(in oklab, var(--accent) 12%, var(--raised));
+  --accent-wash: color-mix(in oklab, var(--accent) 7%, var(--raised));
+  --on-accent: #ffffff;
+  --on-accent-soft: rgb(255 255 255 / 0.86);
+  --accent-text: var(--accent);      /* links and accent-coloured text on concrete */
+  --accent-edge: var(--accent);
+  --accent-line: var(--accent);
+  --focus: var(--ink);
+  --accent-glow: var(--line-yellow);
+  /* The white keyline every guide sign has, inset from its edge. */
+  --keyline: rgb(255 255 255 / 0.92);
+
+  /* Buttons: sign green with white text and a keyline; asphalt on hover. */
+  --button: var(--accent);
+  --button-hover: var(--ink);
+  --on-button: #ffffff;
+  --on-button-hover: #ffffff;
+
+  /* Kept for the shared booking styles (the scaffold's ornament tokens). */
+  --sight-color: var(--ink);
+  --sight-w: 2.75rem;
+  --sight-tick: 0.5625rem;
+  --sight-rule: 1px;
+  --staff-height: 2px;
+  --staff: linear-gradient(90deg, var(--accent) 0 100%);
+  --staff-on-dark: var(--staff);
+  --ticks-on-dark: var(--staff);
+  --tick-tall: var(--staff-height);
+  --marker-bar: 0.375rem;
+
+  /* ── Type ───────────────────────────────────────────────── */
+  --font-display: 'Overpass Variable', 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Overpass Variable', 'Overpass', 'Helvetica Neue', Arial, sans-serif;
+  --font-sans-display: var(--font-text);
+  /* The page's small labels: Overpass Mono. The booking sheet's figures (times, codes, prices) read
+     --font-mono and get the text face — Overpass Mono's zero carries a dot. */
+  --font-label: 'Overpass Mono Variable', 'Overpass Mono', ui-monospace, Menlo, monospace;
+  --font-mono: var(--font-text);
+
+  --text-micro: 0.75rem;
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-md: clamp(1rem, 0.97rem + 0.14vw, 1.0938rem);
+  --text-lg: clamp(1.0938rem, 1rem + 0.4vw, 1.375rem);
+  --text-xl: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 2vw, 3.25rem);
+  --text-3xl: clamp(2.375rem, 1.5rem + 3.6vw, 5.25rem);   /* section titles */
+  /* The first screen: by width AND by height, so two lines always leave room for the action. */
+  --text-hero: clamp(2.625rem, min(6.4vw, 10.4svh), 8.75rem);
+  --text-mega: clamp(4rem, 17vw, 22rem);                  /* the name painted in the footer */
+  --text-numeral: clamp(2.5rem, 2rem + 2vw, 3.75rem);
+  --text-code: clamp(2rem, 1.7rem + 1.2vw, 2.5rem);
+  --text-step: clamp(1.75rem, 1.5rem + 1vw, 2.375rem);
+  --text-sheet: clamp(1.5rem, 1.35rem + 0.6vw, 1.875rem);
+  --text-service: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-figure: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --text-price: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --text-fact: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-wordmark: 1.125rem;
+  --text-card: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-label: 0.75rem;
+
+  --leading-display: 0.94;
+  --leading-heading: 0.98;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  --tracking-display: -0.025em;
+  --tracking-eyebrow: 0.08em;
+  --tracking-button: 0.005em;
+  --tracking-code: 0.42em;
+  --tracking-tag: 0.06em;
+  --tracking-wordmark: -0.01em;
+  --tracking-mono: 0.01em;
+  --tracking-label: 0.06em;
+
+  --weight-text: 400;
+  --weight-strong: 700;
+  --weight-medium: 560;
+  --weight-display: 760;     /* Overpass: firm, like sign lettering */
+  --weight-light: 400;
+  --weight-sans-display: 600;
+  --weight-squeeze: 500;
+  --weight-load-from: 500;
+  --weight-mark: 800;        /* the name sign */
+
+  --stretch-display: 100%;
+  --stretch-squeeze: 100%;
+  --stretch-start: 100%;
+  --stretch-label: 100%;
+  --stretch-text: 100%;
+
+  --heading-font: var(--font-display);
+  --heading-weight: var(--weight-display);
+  --heading-stretch: 100%;
+  --heading-tracking: -0.025em;
+  --heading-light-weight: var(--weight-display);
+
+  --measure: 62ch;
+  --measure-lede: 42ch;
+  --measure-title: 18ch;
+
+  /* The line: its weight on the page, in drawings, and how fast it is drawn. */
+  --line-w: 1.5px;
+  --line-w-fine: 1.15px;
+  --line-w-bold: 2px;
+
+  /* ── Space ──────────────────────────────────────────────── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8.5rem;
+
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  /* Vertical rhythm: three section paddings and one heading gap. */
+  --section-pad: clamp(4.5rem, 2rem + 5vw, 8.5rem);
+  --section-pad-feature: clamp(4rem, 2rem + 4.4vw, 7.5rem);
+  --section-pad-compact: clamp(3.5rem, 1.75rem + 3.4vw, 6rem);
+  --head-gap: clamp(2.25rem, 1.25rem + 2.8vw, 4.5rem);
+  --desk-pad: clamp(var(--space-5), 4vw, var(--space-8));
+  /* One centred shell for every section, header and band: words and photographs never drift to the
+     screen's edges on wide monitors — only the rails run edge to edge. */
+  --page-max: 104rem;
+  --header-height: 4.25rem;
+  --header-bar: 4.25rem;
+  --sheet-width: 60rem;
+
+  /* ── Sizes ──────────────────────────────────────────────── */
+  --tap: 2.75rem;
+  --control: 3.25rem;
+  --input: 3rem;
+  --chip: 2.75rem;
+  --day-cell: 2.75rem;
+  --day-card-w: 4rem;
+  --day-card-h: 5.25rem;
+  --dot: 0.3125rem;
+  --drop: 0.75rem;
+  --edge: 3px;
+  --hairline: 1px;
+  --rule-strong: 2px;
+  --focus-width: 2px;
+  --focus-offset: 3px;
+  --logo-height: 1.875rem;
+  --logo-max: 11rem;
+  --summary-width: 17rem;
+  --time-min: 6rem;
+  --label-col: 7rem;
+  --form-max: 34rem;
+  --code-width: 15rem;
+  --code-height: 4rem;
+  --sticky-offset: 6rem;
+  --status-dot: 0.5rem;
+  --skeleton-block: 20rem;
+  --skeleton-times: 9rem;
+
+  --label-col-wide: clamp(7.5rem, 3rem + 7vw, 13rem);
+  --sign-tab: 1.75rem;       /* an exit tab's height */
+  --arrow: 2.75rem;          /* a lesson's sign arrow */
+
+  /* ── Shape ──────────────────────────────────────────────── */
+  /* Signs and photographs with the rounded corners of a road sign; buttons as small signs, not pills. */
+  --radius-0: 0;
+  --radius-1: 1px;
+  --radius-2: 2px;
+  --radius-card: 0.75rem;
+  --radius-photo: 0.875rem;
+  --radius-photo-soft: 0.5rem;
+  --radius-sign: 0.625rem;
+  --radius-button: 0.5rem;
+  --radius-nail: 50%;
+  --radius-pill: 999px;
+  --shadow-soft: 0 -0.5rem 1.5rem var(--scrim);
+  --shadow-top: 0 0.5rem 1.5rem var(--scrim);
+  --shadow-print: 0 1.75rem 3rem -1.75rem rgb(20 20 20 / 0.35);
+  --shadow-sheet-paper: 0 1.25rem 2.5rem -1.25rem rgb(20 20 20 / 0.28), 0 0 0 1px var(--tracing-edge);
+  --shadow-sheet: -1.5rem 0 4rem rgb(18 18 18 / 0.25);
+  --shadow-option: 0 0.75rem 1.5rem -0.75rem rgb(20 20 20 / 0.3);
+
+  /* ── Motion ─────────────────────────────────────────────── */
+  --dur-quick: 180ms;
+  --dur-step: 320ms;
+  --dur-enter: 900ms;
+  --dur-photo: 1100ms;
+  --dur-glide: 1400ms;
+  --dur-load: 900ms;         /* the line pulled under a heading's words */
+  --dur-draw: 2600ms;        /* a continuous line drawn from start to end */
+  --dur-sheet: 420ms;
+  --stagger: 90ms;
+  --dur-shimmer: 1600ms;
+  --dur-spin: 900ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  /* A smooth stop: firm, then easing off the brake. */
+  --ease-spring: cubic-bezier(0.25, 1, 0.4, 1);
+  --ease-stretch: var(--ease-spring);
+  --glide-from: -9%;
+  --rise: 1.25rem;
+  --slide: -1.75rem;
+  --settle-scale: 1.03;
+  --hover-scale: 1.02;
+
+  /* ── Layers ─────────────────────────────────────────────── */
+  --layer-sticky: 5;
+  --layer-banner: 10;
+  --layer-header: 8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-quick: 1ms;
+    --dur-step: 1ms;
+    --dur-enter: 1ms;
+    --dur-photo: 1ms;
+    --dur-glide: 1ms;
+    --dur-load: 1ms;
+    --dur-draw: 1ms;
+    --dur-sheet: 1ms;
+    --stagger: 0ms;
+    --rise: 0px;
+    --slide: 0px;
+    --glide-from: 0%;
+    --settle-scale: 1;
+    --hover-scale: 1;
+    --weight-load-from: var(--weight-squeeze);
+  }
+}

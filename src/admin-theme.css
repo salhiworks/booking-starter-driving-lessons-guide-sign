@@ -1,0 +1,9 @@
+/*
+ * The packaged dashboard keeps its own design. The site brands it with one
+ * thing — its accent, per appearance (INTEGRATION.md §10). Guide Sign's sign
+ * colour is a deep guide-sign green carrying white text; on the dark dashboard a
+ * lighter green carrying ink. Owner monogram, primary buttons, Confirm, focus rings,
+ * selection and the schedule's "now" line follow it.
+ */
+:root .pbe-admin[data-mode='light'] { --pbe-accent: #00694a; --pbe-accent-text: #ffffff; } /* white on sign green ≈6.6:1 */
+:root .pbe-admin[data-mode='dark']  { --pbe-accent: #3fb68a; --pbe-accent-text: #0e1612; } /* ink on light sign green ≈8:1 */

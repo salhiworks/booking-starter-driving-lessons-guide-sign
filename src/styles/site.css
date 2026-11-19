@@ -1,0 +1,2500 @@
+/*
+ * Guide Sign — the page. Tokens only (tokens.css). Mobile first: 760 (tablet), 900 (planner),
+ * 1080 (wide), 1600 (ultrawide). booking.css owns .sheet, .rail, .parts, .part, .pick, .time, .summary —
+ * the page uses its own names (.gantry, .planner, .origin, .trip, .plate, .stop, .map, .promise, .shot).
+ */
+
+/* ── Shell & shared ────────────────────────────────────────── */
+
+.shell {
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-pad);
+}
+
+.section-title {
+  max-width: var(--measure-title);
+  font-size: var(--text-3xl);
+  font-weight: var(--weight-display);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--heading-tracking);
+}
+
+.section-intro {
+  max-width: var(--measure-lede);
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+  line-height: 1.55;
+}
+
+.on-night .section-intro {
+  color: var(--on-spruce-soft);
+}
+
+/* Emphasised words: the sign colour on concrete, line yellow on asphalt. No underline: the tight
+   leading of the headings leaves no room for one. */
+.hl {
+  color: var(--accent-text);
+  background-image: none;
+}
+
+.site-footer .hl,
+.on-night .hl {
+  color: var(--line-yellow);
+}
+
+/* The road-sign arrow (SignArrow.tsx). */
+.sign-arrow {
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+/* A section's label: an exit tab (sign colour, white keyline) · the name · a dashed lane line. */
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.label__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.label__tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-block-size: var(--sign-tab);
+  padding: 0 0.6rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px var(--keyline);
+  color: var(--on-accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.label__exit {
+  font-size: 0.82em;
+  font-weight: var(--weight-medium);
+  opacity: 0.9;
+}
+
+.label__line {
+  flex: 1 1 auto;
+  block-size: 2px;
+  background: repeating-linear-gradient(90deg, var(--ink) 0 1.25rem, transparent 1.25rem 2.25rem);
+  opacity: 0.3;
+  transform-origin: left center;
+  transition: transform var(--dur-glide) var(--ease-settle);
+}
+
+html.js-reveal .label:not(.is-in) .label__line {
+  transform: scaleX(0);
+}
+
+.label--night .label__name {
+  color: var(--on-spruce);
+}
+
+.label--night .label__line {
+  background: repeating-linear-gradient(90deg, var(--line-yellow) 0 1.25rem, transparent 1.25rem 2.25rem);
+  opacity: 0.9;
+}
+
+/* Reveals: plates, promises and photographs settle into place; nothing is hidden without html.js-reveal. */
+html.js-reveal figure[data-reveal],
+html.js-reveal .plate[data-reveal],
+html.js-reveal .shot[data-reveal],
+html.js-reveal .promise[data-reveal],
+html.js-reveal .gantry[data-reveal] {
+  transition:
+    opacity var(--dur-enter) var(--ease-settle),
+    transform var(--dur-enter) var(--ease-settle);
+}
+
+html.js-reveal figure[data-reveal]:not(.is-in),
+html.js-reveal .plate[data-reveal]:not(.is-in),
+html.js-reveal .shot[data-reveal]:not(.is-in),
+html.js-reveal .promise[data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(var(--rise));
+}
+
+/* The gantry sign swings down into place from its hangers. */
+html.js-reveal .gantry[data-reveal]:not(.is-in) {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--rise))) rotate(-1.2deg);
+}
+
+/* ── Buttons & links ───────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: var(--control);
+  padding: 0 var(--space-5);
+  border: 2px solid transparent;
+  border-radius: var(--radius-button);
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-button);
+  line-height: 1.15;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) var(--ease-soft),
+    color var(--dur-quick) var(--ease-soft),
+    border-color var(--dur-quick) var(--ease-soft),
+    box-shadow var(--dur-quick) var(--ease-soft),
+    transform var(--dur-quick) var(--ease-soft);
+}
+
+/* Overpass sits a little high in its box: nudge the words down to the optical centre. */
+.btn {
+  padding-top: 0.12em;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn__arrow {
+  transition: transform var(--dur-step) var(--ease-spring);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(0.2rem);
+}
+
+/* The main button is a small guide sign: sign colour, white letters, a white keyline inset from its edge. */
+.btn--sign {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4.5px var(--keyline);
+  color: var(--on-accent);
+}
+
+.btn--sign:hover {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 3px var(--ink), inset 0 0 0 4.5px var(--keyline);
+  color: var(--on-button-hover);
+}
+
+.btn--outline {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn--outline:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* On asphalt: the sign button turns to concrete on hover. */
+.site-footer .btn--sign:hover {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4.5px var(--ink);
+  color: var(--ink);
+}
+
+.btn--large {
+  min-height: 3.75rem;
+  padding-inline: var(--space-6);
+  font-size: var(--text-lg);
+}
+
+.btn--header {
+  min-height: var(--tap);
+  padding-inline: var(--space-4);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px var(--keyline);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+}
+
+.btn--header:hover {
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3.5px var(--keyline);
+}
+
+.btn__short {
+  display: none;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
+}
+
+.text-link:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* ── Banners ───────────────────────────────────────────────── */
+
+.banner {
+  position: relative;
+  z-index: var(--layer-banner);
+  padding: var(--space-2) var(--gutter);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.banner p {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.banner--preview {
+  background: var(--spruce);
+  color: var(--on-spruce);
+}
+
+.banner--draft {
+  background: var(--accent-tint);
+  color: var(--ink);
+}
+
+.banner__dot {
+  inline-size: var(--status-dot);
+  block-size: var(--status-dot);
+  border-radius: var(--radius-pill);
+  background: var(--line-yellow);
+}
+
+/* ── Header ────────────────────────────────────────────────── */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-header);
+  background: var(--paper);
+  transition:
+    box-shadow var(--dur-step) var(--ease-soft),
+    background-color var(--dur-step) var(--ease-soft);
+}
+
+.site-header.is-scrolled {
+  background: var(--tracing);
+  box-shadow: 0 1px 0 var(--rule);
+  -webkit-backdrop-filter: blur(var(--tracing-blur));
+  backdrop-filter: blur(var(--tracing-blur));
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header.is-scrolled {
+    background: var(--tracing-solid);
+  }
+}
+
+.site-header__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  min-height: var(--header-bar);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* The name sign: the name on a small guide sign, white keyline inset. */
+.wordmark__sign {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.25rem;
+  padding: 0.2rem 0.75rem 0;
+  border-radius: 0.4375rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2.5px var(--accent), inset 0 0 0 4px var(--keyline);
+  color: var(--on-accent);
+}
+
+.wordmark__name {
+  font-family: var(--font-display);
+  font-size: var(--text-wordmark);
+  font-weight: var(--weight-mark);
+  letter-spacing: var(--tracking-wordmark);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.wordmark__descriptor {
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.wordmark__logo {
+  block-size: var(--logo-height);
+  inline-size: auto;
+  max-inline-size: var(--logo-max);
+  object-fit: contain;
+}
+
+.site-nav {
+  display: none;
+}
+
+.site-nav ul {
+  display: flex;
+  gap: var(--space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0.15rem var(--space-3) 0;
+  border-radius: var(--radius-button);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  background: var(--paper-2);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.menu-toggle {
+  position: relative;
+  inline-size: var(--tap);
+  block-size: var(--tap);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.menu-toggle__lines,
+.menu-toggle__lines::before,
+.menu-toggle__lines::after {
+  position: absolute;
+  left: 50%;
+  inline-size: 1rem;
+  block-size: 2px;
+  margin-left: -0.5rem;
+  background: currentColor;
+  transition: transform var(--dur-step) var(--ease-spring);
+}
+
+.menu-toggle__lines {
+  top: 50%;
+  margin-top: -1px;
+}
+
+.menu-toggle__lines::before,
+.menu-toggle__lines::after {
+  content: '';
+  left: 0;
+  margin-left: 0;
+}
+
+.menu-toggle__lines::before {
+  top: -0.3rem;
+}
+
+.menu-toggle__lines::after {
+  top: 0.3rem;
+}
+
+.site-header.is-open .menu-toggle__lines {
+  background: transparent;
+}
+
+.site-header.is-open .menu-toggle__lines::before {
+  transform: translateY(0.3rem) rotate(45deg);
+}
+
+.site-header.is-open .menu-toggle__lines::after {
+  transform: translateY(-0.3rem) rotate(-45deg);
+}
+
+.phone-menu {
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.phone-menu[hidden] {
+  display: none;
+}
+
+.phone-menu ul {
+  display: grid;
+  margin: 0;
+  padding: var(--space-2) var(--gutter) var(--space-5);
+  list-style: none;
+  counter-reset: menu;
+}
+
+.phone-menu li {
+  counter-increment: menu;
+}
+
+.phone-menu a {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: calc(var(--tap) + var(--space-3));
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  letter-spacing: var(--heading-tracking);
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.phone-menu a::before {
+  content: counter(menu, decimal-leading-zero);
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 2.25rem;
+  min-block-size: 1.6rem;
+  padding-top: 0.1rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px var(--keyline);
+  color: var(--on-accent);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0.02em;
+}
+
+/* ── Photos ────────────────────────────────────────────────── */
+
+.frame {
+  border-radius: var(--radius-photo);
+}
+
+.frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The "Sample photo" label on every default photograph. */
+.photo-label {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: 0.4rem 0.55rem 0.3rem;
+  border-radius: 0.3125rem;
+  background: rgb(239 237 231 / 0.94);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-tag);
+  line-height: 1;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.sample-note {
+  max-width: 44ch;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.sample-note .tag {
+  margin-right: var(--space-2);
+}
+
+/* ── Hero ──────────────────────────────────────────────────── */
+
+.hero {
+  padding-top: clamp(var(--space-5), 3.4svh, var(--space-7));
+  padding-bottom: var(--space-7);
+}
+
+.hero__top {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.hero__kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.hero__kicker-what {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.hero__open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hero__open-dot {
+  inline-size: var(--status-dot);
+  block-size: var(--status-dot);
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+}
+
+.hero__open[data-open='true'] .hero__open-dot {
+  background: var(--mark);
+  box-shadow: 0 0 0 4px var(--mark-halo);
+}
+
+.hero__title {
+  max-width: 13ch;
+  font-size: var(--text-hero);
+  font-weight: 780;
+  letter-spacing: -0.035em;
+  line-height: var(--leading-display);
+}
+
+.hero__side {
+  display: grid;
+  gap: var(--space-5);
+  align-content: end;
+}
+
+.hero__lede {
+  max-width: 40ch;
+  color: var(--ink-soft);
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.hero__stage {
+  position: relative;
+  margin-top: var(--space-6);
+}
+
+.hero__figure {
+  position: relative;
+  margin: 0;
+}
+
+.hero__figure .frame {
+  aspect-ratio: 5 / 4;
+}
+
+/* The gantry sign: a guide sign in the sign colour with an exit-style tab, hung over the photo. */
+.gantry {
+  position: relative;
+  z-index: 2;
+  margin: calc(-1 * var(--space-7)) var(--space-3) 0;
+  transform-origin: 50% 0;
+}
+
+.gantry--loading {
+  min-block-size: 7rem;
+  border-radius: var(--radius-sign);
+  background: var(--accent);
+  opacity: 0.25;
+}
+
+.gantry__hanger {
+  display: none;
+}
+
+.gantry__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.9rem;
+  margin-left: var(--space-4);
+  padding: 0.2rem 0.75rem 0;
+  border-radius: 0.4375rem 0.4375rem 0 0;
+  background: var(--accent);
+  box-shadow: inset 0 2px 0 0 var(--accent), inset 2px 0 0 0 var(--accent), inset -2px 0 0 0 var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+/* The tab's keyline, open at the bottom where it joins the sign. */
+.gantry__tab::before {
+  content: '';
+  position: absolute;
+  inset: 3px 3px -1px;
+  border: 1.5px solid var(--keyline);
+  border-bottom: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+}
+
+.gantry__panel {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-sign);
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-print);
+}
+
+.gantry__panel::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 2px solid var(--keyline);
+  border-radius: calc(var(--radius-sign) - 4px);
+  pointer-events: none;
+}
+
+.gantry__rows {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.gantry__row {
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.gantry__arrow {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  color: var(--on-accent);
+}
+
+.gantry__row dt {
+  color: var(--on-accent);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  line-height: 1.15;
+}
+
+.gantry__row dd {
+  display: grid;
+  justify-items: end;
+  margin: 0;
+  text-align: right;
+}
+
+.gantry__value {
+  font-size: var(--text-fact);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.gantry__detail {
+  color: var(--on-accent-soft);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  letter-spacing: 0.04em;
+}
+
+.gantry__book {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap);
+  padding: 0.15rem var(--space-4) 0;
+  border-radius: 0.375rem;
+  background: var(--on-accent);
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+  text-decoration: none;
+  transition:
+    background-color var(--dur-quick) var(--ease-soft),
+    color var(--dur-quick) var(--ease-soft);
+}
+
+.gantry__book:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.gantry__book:focus-visible {
+  outline-color: var(--on-accent);
+}
+
+/* ── Where are you starting from? (the planner) ───────────── */
+
+.start__head {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--head-gap);
+}
+
+.planner {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.planner__answers {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.origin {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control);
+  padding: 0.85rem var(--space-4) 0.7rem;
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius-sign);
+  background: var(--raised);
+  color: var(--ink);
+  font-size: var(--text-md);
+  font-weight: var(--weight-strong);
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) var(--ease-soft),
+    border-color var(--dur-quick) var(--ease-soft),
+    color var(--dur-quick) var(--ease-soft);
+}
+
+.origin:hover {
+  border-color: var(--ink);
+}
+
+/* The origin pin: a ring, filled when chosen. */
+.origin__pin {
+  flex: none;
+  inline-size: 0.95rem;
+  block-size: 0.95rem;
+  margin-top: -0.12rem;
+  border: 3px solid currentColor;
+  border-radius: var(--radius-pill);
+}
+
+.origin[aria-selected='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent), inset 0 0 0 4.5px var(--keyline);
+  color: var(--on-accent);
+}
+
+.origin[aria-selected='true'] .origin__pin {
+  background: currentColor;
+  box-shadow: 0 0 0 3px var(--accent), 0 0 0 4.5px var(--on-accent);
+}
+
+.origin:focus-visible {
+  outline-offset: 3px;
+}
+
+/* The route card: from → via → to, drawn as a route line with stops. */
+.planner__card {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--rule);
+  animation: rise var(--dur-step) var(--ease-settle) both;
+}
+
+.trip {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trip__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--space-3);
+  align-items: start;
+}
+
+.trip__stop > :not(.trip__mark) {
+  grid-column: 2;
+}
+
+/* The route line between stops: a dashed lane line down the left column. */
+.trip__stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1.75rem;
+  bottom: calc(-1 * var(--space-4) - 0.25rem);
+  left: calc(1.25rem - 1.5px);
+  inline-size: 3px;
+  background: repeating-linear-gradient(180deg, var(--accent) 0 0.55rem, transparent 0.55rem 0.9rem);
+}
+
+.trip__mark {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  justify-self: center;
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin-top: 0.3rem;
+  border: 3px solid var(--accent);
+  border-radius: var(--radius-pill);
+  background: var(--raised);
+}
+
+.trip__stop--from .trip__mark {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin-top: 0.1rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 3px var(--raised);
+}
+
+.trip__stop--via .trip__mark {
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  margin-top: 0.45rem;
+  border-width: 2.5px;
+}
+
+/* The destination: the lesson on a small sign with its arrow. */
+.trip__stop--to .trip__mark {
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-top: 0;
+  padding: 0.35rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px var(--keyline);
+  color: var(--on-accent);
+}
+
+.trip__label {
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.trip__from {
+  color: var(--ink);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.trip__text {
+  margin-top: var(--space-2);
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.trip__via {
+  color: var(--ink);
+  font-weight: var(--weight-medium);
+  line-height: 1.35;
+}
+
+.trip__stop--to {
+  padding-top: var(--space-2);
+}
+
+.trip__dest {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.trip__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-1);
+  color: var(--muted);
+  font-weight: var(--weight-medium);
+}
+
+.trip__price {
+  color: var(--ink);
+  font-size: var(--text-price);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.02em;
+}
+
+.trip__book {
+  justify-self: start;
+  margin-top: var(--space-4);
+}
+
+.planner__photo {
+  position: relative;
+  margin: 0;
+}
+
+.planner__photo .frame {
+  aspect-ratio: 1;
+}
+
+.start__care {
+  display: flex;
+  gap: var(--space-3);
+  max-width: 64ch;
+  margin-top: var(--space-6);
+  color: var(--ink-soft);
+  font-size: var(--text-sm);
+}
+
+/* A small blue-and-white "information" sign. */
+.start__care-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  padding-top: 0.15rem;
+  border-radius: 0.3rem;
+  background: var(--ink);
+  box-shadow: inset 0 0 0 2px var(--ink), inset 0 0 0 3.25px var(--keyline);
+  color: var(--paper);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+}
+
+/* ── Lessons & prices (sign plates) ───────────────────────── */
+
+.lessons {
+  background: var(--paper-2);
+}
+
+.lessons__grid {
+  display: grid;
+  gap: var(--head-gap);
+}
+
+.lessons__head {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+.lessons__head .label {
+  margin-bottom: var(--space-2);
+}
+
+.lessons__footnote {
+  max-width: 40ch;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.plates {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plates--loading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.plates__skeleton {
+  block-size: 9rem;
+}
+
+.plate {
+  display: grid;
+  grid-template-columns: var(--arrow) minmax(0, 1fr);
+  grid-template-areas:
+    'sign main'
+    'figs figs'
+    'book book';
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* The first lesson: where everyone starts — a sign-coloured edge. */
+.plate--first {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.plate__sign {
+  grid-area: sign;
+  inline-size: var(--arrow);
+  block-size: var(--arrow);
+  padding: 0.45rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 0 3.5px var(--keyline);
+  color: var(--on-accent);
+}
+
+.plate__main {
+  grid-area: main;
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.plate__kind {
+  color: var(--accent-text);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.plate__name {
+  font-size: var(--text-service);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+.plate__desc {
+  max-width: 58ch;
+  color: var(--ink-soft);
+}
+
+.plate__good {
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.plate__good-label {
+  margin-right: var(--space-1);
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.plate__figures {
+  grid-area: figs;
+  display: flex;
+  gap: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--line-soft);
+}
+
+.plate__figures > div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.plate__figures dt {
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.plate__figures dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  white-space: nowrap;
+}
+
+.plate__figures .plate__price {
+  font-size: var(--text-price);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.plate__book {
+  grid-area: book;
+  justify-self: start;
+}
+
+/* ── The route (asphalt band, the map) ────────────────────── */
+
+.route {
+  background: var(--spruce);
+  color: var(--on-spruce-soft);
+}
+
+.route .section-title {
+  color: var(--on-spruce);
+}
+
+.route__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.route__copy {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.route__stops {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-3);
+}
+
+.stop {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control);
+  padding: 0.35rem var(--space-3) 0.25rem;
+  border: 1.5px solid var(--spruce-line);
+  border-radius: var(--radius-sign);
+  background: transparent;
+  color: var(--on-spruce);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-quick) var(--ease-soft),
+    border-color var(--dur-quick) var(--ease-soft);
+}
+
+.stop:hover {
+  border-color: var(--on-spruce-faint);
+}
+
+.stop__n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding-top: 0.15rem;
+  border: 2px solid var(--on-spruce-faint);
+  border-radius: var(--radius-pill);
+  color: var(--on-spruce);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.stop--passed .stop__n {
+  border-color: var(--line-yellow);
+  color: var(--line-yellow);
+}
+
+.stop[aria-selected='true'] {
+  border-color: var(--line-yellow);
+  background: var(--spruce-2);
+}
+
+.stop[aria-selected='true'] .stop__n {
+  border-color: var(--line-yellow);
+  background: var(--line-yellow);
+  color: var(--spruce);
+}
+
+.stop:focus-visible {
+  outline-color: var(--line-yellow);
+}
+
+.route__panel {
+  display: grid;
+  gap: var(--space-2);
+  min-block-size: 9rem;
+  padding: var(--space-4) 0 0 var(--space-4);
+  border-left: 3px solid var(--line-yellow);
+  animation: rise var(--dur-step) var(--ease-settle) both;
+}
+
+.route__count {
+  color: var(--on-spruce-faint);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.route__title {
+  color: var(--on-spruce);
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+}
+
+.route__text {
+  max-width: 44ch;
+  color: var(--on-spruce-soft);
+}
+
+.route__map {
+  margin: 0;
+  align-self: start;
+}
+
+.map {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  font-family: var(--font-label);
+}
+
+.map__street {
+  fill: var(--map-street);
+}
+
+.map__freeway {
+  fill: var(--map-street);
+}
+
+.map__lane {
+  stroke: var(--chalk-line);
+  stroke-width: 2;
+  stroke-dasharray: 14 12;
+}
+
+.map__center {
+  stroke: var(--line-yellow);
+  stroke-width: 1.5;
+  stroke-dasharray: 10 8;
+  opacity: 0.55;
+}
+
+.map__block {
+  fill: var(--map-block);
+}
+
+.map__house {
+  fill: #2f373d;
+}
+
+.map__tree {
+  fill: #35503f;
+}
+
+.map__block--park {
+  fill: var(--map-park);
+}
+
+.map__block--lot {
+  fill: var(--map-lot);
+}
+
+.map__stall {
+  stroke: var(--chalk-line);
+  stroke-width: 1.5;
+}
+
+.map__name {
+  fill: var(--map-ink);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.map__name--park {
+  fill: #8fa894;
+}
+
+.map__stop-sign {
+  fill: #c8423a;
+}
+
+.map__light rect {
+  fill: #121619;
+}
+
+.map__light circle {
+  fill: #59616a;
+}
+
+.map__light circle:last-child {
+  fill: #3fb68a;
+}
+
+.map__seg-base {
+  fill: none;
+  stroke: var(--on-spruce-faint);
+  stroke-width: 4;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+}
+
+.map__seg-lit {
+  fill: none;
+  stroke: var(--line-yellow);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset var(--dur-glide) var(--ease-settle);
+}
+
+.map__seg.is-lit .map__seg-lit {
+  stroke-dashoffset: 0;
+}
+
+.map__start rect {
+  fill: var(--accent);
+  stroke: var(--keyline);
+  stroke-width: 2;
+}
+
+.map__start text {
+  fill: #ffffff;
+  font-family: var(--font-text);
+  font-size: 17px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.map__pin {
+  cursor: pointer;
+}
+
+.map__pin circle {
+  fill: var(--spruce);
+  stroke: var(--on-spruce-faint);
+  stroke-width: 2.5;
+  transition:
+    fill var(--dur-quick) var(--ease-soft),
+    stroke var(--dur-quick) var(--ease-soft);
+}
+
+.map__pin text {
+  fill: var(--on-spruce);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.map__pin.is-passed circle {
+  stroke: var(--line-yellow);
+}
+
+.map__pin.is-active circle {
+  fill: var(--line-yellow);
+  stroke: var(--spruce);
+  stroke-width: 3;
+}
+
+.map__pin.is-active text {
+  fill: var(--spruce);
+}
+
+/* ── In the car ───────────────────────────────────────────── */
+
+.car__grid {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.car__photo {
+  position: relative;
+  margin: 0;
+}
+
+.car__photo .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.promises {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.promise {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+/* Numbered like lanes: a small square sign. */
+.promise__lane {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding-top: 0.15rem;
+  border: 2.5px solid var(--ink);
+  border-radius: 0.5rem;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-display);
+}
+
+.promise__title {
+  font-size: var(--text-xl);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.promise__text {
+  max-width: 48ch;
+  color: var(--ink-soft);
+}
+
+.seat {
+  margin-top: var(--section-pad-compact);
+}
+
+.seat__title {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-2xl);
+  letter-spacing: -0.03em;
+}
+
+.seat__strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(64vw, 17rem);
+  gap: var(--space-3);
+  margin: 0 calc(-1 * var(--gutter));
+  padding: 0 var(--gutter) var(--space-3);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  list-style: none;
+}
+
+.shot {
+  scroll-snap-align: start;
+}
+
+.shot figure {
+  position: relative;
+  margin: 0;
+}
+
+.shot .frame {
+  aspect-ratio: 2 / 3;
+}
+
+.shot__caption {
+  margin-top: var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.02em;
+}
+
+/* ── Before you book ──────────────────────────────────────── */
+
+.faq {
+  background: var(--paper-2);
+}
+
+.faq__grid {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.faq__head {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.faq__list {
+  border-top: 2px solid var(--ink);
+}
+
+.qa {
+  border-bottom: 1px solid var(--rule);
+}
+
+.qa summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--control);
+  padding-block: var(--space-4);
+  cursor: pointer;
+  list-style: none;
+}
+
+.qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.qa__n {
+  flex: none;
+  min-inline-size: 1.75rem;
+  color: var(--muted);
+  font-family: var(--font-label);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.qa__q {
+  flex: 1 1 auto;
+  color: var(--ink);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-strong);
+  line-height: 1.3;
+}
+
+.qa summary:hover .qa__q {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.qa__icon {
+  position: relative;
+  flex: none;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+}
+
+.qa__icon::before,
+.qa__icon::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  inline-size: 0.75rem;
+  block-size: 2px;
+  margin: -1px 0 0 -0.375rem;
+  background: var(--ink);
+  transition: transform var(--dur-step) var(--ease-spring);
+}
+
+.qa__icon::after {
+  transform: rotate(90deg);
+}
+
+.qa[open] .qa__icon {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.qa[open] .qa__icon::before,
+.qa[open] .qa__icon::after {
+  background: var(--on-accent);
+}
+
+.qa[open] .qa__icon::after {
+  transform: rotate(0deg);
+}
+
+.qa__a {
+  max-width: 62ch;
+  padding: 0 0 var(--space-5) calc(1.75rem + var(--space-4));
+  color: var(--ink-soft);
+}
+
+/* ── Booking band ─────────────────────────────────────────── */
+
+.book__stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.book__photo {
+  position: relative;
+  margin: 0;
+}
+
+.book__photo .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.book__card {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-5);
+  margin: calc(-1 * var(--space-7)) var(--space-3) 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--raised);
+  box-shadow: var(--shadow-print);
+}
+
+.book--text .book__card {
+  margin: 0;
+}
+
+.book__head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.book__title {
+  max-width: 14ch;
+  font-size: var(--text-2xl);
+}
+
+.book__intro {
+  max-width: 46ch;
+  color: var(--ink-soft);
+}
+
+.book__how {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.book__steps {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.book__steps li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0 var(--space-3);
+}
+
+.book__n {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 1.85rem;
+  block-size: 1.85rem;
+  padding-top: 0.12rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent), inset 0 0 0 2.75px var(--keyline);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-strong);
+}
+
+.book__step {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.book__text {
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+
+.book__loading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.contact-instead {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-card);
+  background: var(--paper-2);
+  color: var(--ink);
+}
+
+.contact-instead__title {
+  font-size: var(--text-xl);
+}
+
+.contact-instead__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── Meeting point ────────────────────────────────────────── */
+
+.visit {
+  --section-pad: var(--section-pad-compact);
+  padding-top: 0;
+}
+
+.visit__layout {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.visit__photo {
+  position: relative;
+  margin: 0;
+}
+
+.visit__photo .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.visit__inner {
+  display: grid;
+  align-content: start;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.visit__head {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.visit__grid {
+  display: grid;
+  gap: var(--space-7) var(--space-6);
+}
+
+.visit__col {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.visit__col h3 {
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-label);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.open-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--ink);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.open-status__dot {
+  inline-size: var(--status-dot);
+  block-size: var(--status-dot);
+  border-radius: var(--radius-pill);
+  background: var(--line-soft);
+}
+
+.open-status[data-open='true'] .open-status__dot {
+  background: var(--mark);
+  box-shadow: 0 0 0 4px var(--mark-halo);
+}
+
+.hours {
+  display: grid;
+}
+
+.hours__row {
+  display: grid;
+  grid-template-columns: minmax(6.5rem, 1fr) auto;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+}
+
+.hours__row dd {
+  margin: 0;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.hours__row--today {
+  color: var(--ink);
+  font-weight: var(--weight-strong);
+}
+
+.hours-changes h4 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-strong);
+  letter-spacing: 0;
+}
+
+.hours-changes ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-sm);
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-1);
+  font-style: normal;
+}
+
+.contact__name {
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-display);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+/* ── Footer (asphalt, the name painted on the road) ───────── */
+
+.site-footer {
+  padding-top: var(--section-pad-compact);
+  background: var(--spruce);
+  color: var(--on-spruce-soft);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-7);
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.site-footer__brand {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+  align-content: start;
+}
+
+.site-footer__tagline {
+  max-width: 30ch;
+  color: var(--on-spruce);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.site-footer__col {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.site-footer__label {
+  color: var(--on-spruce-faint);
+  font-family: var(--font-label);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-strong);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.site-footer__col ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--on-spruce);
+}
+
+.site-footer__col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.site-footer__col a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--line-yellow);
+  text-underline-offset: 0.3em;
+}
+
+.site-footer__contact {
+  display: grid;
+  font-style: normal;
+}
+
+.site-footer a:focus-visible {
+  outline-color: var(--line-yellow);
+}
+
+.site-footer__mark {
+  position: relative;
+  margin-top: var(--section-pad-compact);
+  padding: clamp(var(--space-6), 5vw, var(--space-9)) var(--gutter);
+  overflow: hidden;
+  container-type: inline-size;
+  border-top: 1px solid var(--spruce-line);
+}
+
+/* A dashed lane line above the words, a solid stop line below them — like paint on asphalt. */
+.site-footer__dashes,
+.site-footer__stop {
+  display: block;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.site-footer__dashes {
+  block-size: clamp(0.35rem, 0.8cqi, 0.9rem);
+  background: repeating-linear-gradient(90deg, var(--on-spruce) 0 6%, transparent 6% 10%);
+  opacity: 0.8;
+}
+
+.site-footer__stop {
+  block-size: clamp(0.6rem, 1.3cqi, 1.5rem);
+  background: var(--on-spruce);
+  opacity: 0.9;
+}
+
+/* The name, painted: letters drawn tall (stretched vertically) so they read from a driver's seat. */
+.site-footer__name {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding-block: 0.52em 0.3em;
+  color: var(--on-spruce);
+  font-family: var(--font-display);
+  font-size: min(var(--text-mega), calc(150cqi / var(--chars)));
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.site-footer__name span {
+  display: inline-block;
+  transform: scaleY(1.7);
+  transform-origin: 50% 50%;
+}
+
+html.js-reveal .site-footer__mark:not(.is-in) .site-footer__stop {
+  transform: scaleX(0);
+}
+
+.site-footer__stop {
+  transition: transform var(--dur-glide) var(--ease-settle);
+}
+
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: calc(var(--page-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: var(--space-4) var(--gutter) calc(var(--space-6) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--spruce-line);
+  color: var(--on-spruce-faint);
+  font-size: var(--text-sm);
+}
+
+.site-footer__staff {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+/* ── Small phones ─────────────────────────────────────────── */
+
+@media (max-width: 479.98px) {
+  .wordmark__descriptor {
+    display: none;
+  }
+
+  .btn__long {
+    display: none;
+  }
+
+  .btn__short {
+    display: inline;
+  }
+
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .gantry__row dt {
+    font-size: var(--text-md);
+  }
+
+  .plate {
+    padding: var(--space-4);
+  }
+
+  .planner__card {
+    padding: var(--space-4);
+  }
+
+  .trip__from {
+    font-size: var(--text-xl);
+  }
+}
+
+/* Phones whose first screen is short: the headline and the action come first. */
+@media (max-width: 759.98px) and (max-height: 700px) {
+  .hero__lede {
+    font-size: var(--text-md);
+  }
+
+  .hero__top {
+    gap: var(--space-3);
+  }
+}
+
+/* Below 900 the map comes straight after the introduction, above the stops it shows. */
+@media (max-width: 899.98px) {
+  .route__grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .route__copy {
+    display: contents;
+  }
+
+  .route__map {
+    order: 1;
+    align-self: stretch;
+  }
+
+  .route__stops {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .route__panel {
+    order: 3;
+  }
+}
+
+/* ── Tablet (760) ─────────────────────────────────────────── */
+
+@media (min-width: 760px) {
+  .hero__figure .frame {
+    aspect-ratio: 16 / 9;
+  }
+
+  .gantry {
+    position: absolute;
+    top: clamp(var(--space-5), 4.5svh, var(--space-7));
+    right: calc(var(--gutter) + var(--space-5));
+    inline-size: min(26rem, 46%);
+    margin: 0;
+  }
+
+  /* Two hangers from the photo's top edge, like a sign hung from a gantry over the road. */
+  .gantry__hanger {
+    display: block;
+    position: absolute;
+    bottom: 100%;
+    inline-size: 4px;
+    block-size: clamp(var(--space-5), 4.5svh, var(--space-7));
+    background: var(--ink);
+  }
+
+  .gantry__hanger--a {
+    left: 22%;
+  }
+
+  .gantry__hanger--b {
+    right: 22%;
+  }
+
+  .plate {
+    grid-template-columns: var(--arrow) minmax(0, 1fr) auto;
+    grid-template-areas:
+      'sign main figs'
+      'sign main book';
+    align-items: start;
+  }
+
+  .plate__figures {
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 0 0 0 var(--space-5);
+    border-top: 0;
+    border-left: 1px dashed var(--line-soft);
+    min-inline-size: 8.5rem;
+  }
+
+  .plate__book {
+    justify-self: stretch;
+    align-self: end;
+    margin-left: var(--space-5);
+  }
+
+  .visit__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visit__grid > .visit__col:last-child:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .site-footer__inner {
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr));
+  }
+
+  .book__card {
+    margin-inline: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .seat__strip {
+    grid-auto-columns: min(36vw, 17rem);
+  }
+}
+
+/* ── The planner side by side (900) ───────────────────────── */
+
+@media (min-width: 900px) {
+  .planner {
+    grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .planner__card {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    padding: var(--space-6);
+  }
+
+  .route__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+  }
+}
+
+/* ── Wide (1080) ──────────────────────────────────────────── */
+
+@media (min-width: 1080px) {
+  .site-nav {
+    display: block;
+  }
+
+  .menu-toggle,
+  .phone-menu {
+    display: none !important;
+  }
+
+  /* The first screen, height-aware: headline and words above, the photo takes the rest of the screen. */
+  .hero {
+    display: flex;
+    flex-direction: column;
+    block-size: max(calc(100svh - var(--header-bar)), 40rem);
+    padding-bottom: clamp(var(--space-4), 3svh, var(--space-6));
+  }
+
+  .hero__top {
+    grid-template-columns: minmax(0, 1.5fr) minmax(19rem, 1fr);
+    grid-template-areas:
+      'kicker kicker'
+      'title side';
+    align-items: end;
+    gap: var(--space-4) var(--space-8);
+  }
+
+  .hero__kicker {
+    grid-area: kicker;
+  }
+
+  .hero__title {
+    grid-area: title;
+  }
+
+  .hero__side {
+    grid-area: side;
+    padding-bottom: 0.4rem;
+  }
+
+  .hero__stage {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    min-block-size: max(18rem, 36svh);
+    margin-top: clamp(var(--space-5), 5svh, var(--space-8));
+  }
+
+  .hero__figure {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__figure .frame {
+    flex: 1 1 0;
+    aspect-ratio: auto;
+    min-block-size: 0;
+  }
+
+  .hero__figure .frame picture,
+  .hero__figure .frame img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__figure .frame img {
+    object-position: 50% 58%;
+  }
+
+  .gantry {
+    inline-size: min(27rem, 34%);
+  }
+
+  .lessons__grid {
+    grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 2fr);
+    align-items: start;
+  }
+
+  .lessons__head {
+    position: sticky;
+    top: calc(var(--header-bar) + var(--space-6));
+  }
+
+  .car__grid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-areas:
+      'head head'
+      'photo list';
+    gap: var(--space-7) var(--space-8);
+    align-items: start;
+  }
+
+  .car__head {
+    grid-area: head;
+  }
+
+  .car__photo {
+    grid-area: photo;
+  }
+
+  .promises {
+    grid-area: list;
+  }
+
+  .seat__strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-auto-columns: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .faq__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: var(--space-8);
+  }
+
+  .faq__head {
+    position: sticky;
+    top: calc(var(--header-bar) + var(--space-6));
+  }
+
+  .book__stage {
+    grid-template-columns: minmax(0, 1fr) minmax(24rem, 34rem);
+    align-items: stretch;
+  }
+
+  .book__photo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    display: flex;
+  }
+
+  .book__photo .frame {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-block-size: 30rem;
+  }
+
+  .book__photo .frame picture,
+  .book__photo .frame img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .book__photo .frame img {
+    object-position: 30% 40%;
+  }
+
+  .book__card {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: var(--space-7) var(--space-7) var(--space-7) 0;
+  }
+
+  .visit__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: var(--space-8);
+    align-items: stretch;
+  }
+
+  /* The meeting-point photo stands as tall as the details beside it. */
+  .visit__photo {
+    display: flex;
+  }
+
+  .visit__photo .frame {
+    flex: 1 1 auto;
+    aspect-ratio: auto;
+    min-block-size: 26rem;
+  }
+
+  .visit__photo .frame picture,
+  .visit__photo .frame img {
+    position: absolute;
+    inset: 0;
+  }
+
+}
+
+/* Laptops with short screens: keep the first screen's photo in view. */
+@media (min-width: 1080px) and (max-height: 860px) {
+  .hero__title {
+    font-size: clamp(2.625rem, min(5.6vw, 9.6svh), 8rem);
+  }
+
+  .hero__stage {
+    min-block-size: max(16rem, 32svh);
+  }
+}
+
+/* ── Ultrawide (1600) ─────────────────────────────────────── */
+
+@media (min-width: 1600px) {
+  .hero__top {
+    grid-template-columns: minmax(0, 1.7fr) minmax(22rem, 1fr);
+  }
+
+  .planner {
+    grid-template-columns: minmax(18rem, 0.7fr) minmax(0, 2fr);
+  }
+
+  .route__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+    gap: var(--space-9);
+  }
+}
