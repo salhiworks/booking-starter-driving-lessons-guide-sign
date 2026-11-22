@@ -29,7 +29,7 @@ white text (every main button, the signs, the chosen answer), line yellow on asp
 for headings, text and figures, Overpass Mono for small labels; one ornament, the guide sign.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0-beta.3** (pinned) with your own Supabase project and Resend for email.
+**2.0.0-beta.4** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 
@@ -125,5 +125,5 @@ npx booking-engine doctor --dist dist # after a build: also scans the output for
 ## Licence
 
 The code is MIT-licensed — see [`LICENSE`](LICENSE) (Copyright (c) 2026 Youssef Es-salhi).
-Photographs and other third-party assets keep their own terms, listed file by file in
-[`PHOTOS.md`](PHOTOS.md).
+Photographs and other third-party assets keep their own terms, listed in [`ASSETS.md`](ASSETS.md)
+(the photographs file by file in [`PHOTOS.md`](PHOTOS.md)).
