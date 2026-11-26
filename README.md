@@ -29,7 +29,7 @@ white text (every main button, the signs, the chosen answer), line yellow on asp
 for headings, text and figures, Overpass Mono for small labels; one ornament, the guide sign.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0-beta.4** (pinned) with your own Supabase project and Resend for email.
+**2.0.0** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 
@@ -67,7 +67,7 @@ students there instead of explaining them.
 You need a free Supabase project and a Resend account for booking emails.
 
 ```bash
-cp .env.example .env.local    # your Supabase Project URL + Publishable key
+cp .env.example .env.local    # your Supabase Project URL + Publishable key (Windows Command Prompt: copy .env.example .env.local)
 npx supabase@2 login          # once, in your own terminal
 npx booking-engine connect --admin you@example.com
 ```

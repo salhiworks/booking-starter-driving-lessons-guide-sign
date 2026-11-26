@@ -20,7 +20,7 @@ portray anyone in a bad light. Check the terms yourself before relying on them.
 
 | Package | Licence |
 |---|---|
-| `@profitstudio/booking-engine` 2.0.0-beta.4 | MIT |
+| `@profitstudio/booking-engine` 2.0.0 | MIT |
 | `react`, `react-dom` | MIT |
 | `@fontsource-variable/overpass` | OFL-1.1 (typeface) |
 | `@fontsource-variable/overpass-mono` | OFL-1.1 (typeface) |

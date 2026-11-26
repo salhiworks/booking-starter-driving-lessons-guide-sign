@@ -6,7 +6,7 @@ California: a first driving lesson, beginner lessons, a driving confidence sessi
 maneuvering practice, road test preparation and a refresher — one student per lesson, starting and
 ending at one meeting point) for the owner to make their own. Its identity lives in
 `src/site.config.ts`; `CUSTOMIZE.md` is the prompt that personalizes it. Built around
-**@profitstudio/booking-engine** **2.0.0-beta.4** (pinned; lock in `booking-engine.lock.json`). The
+**@profitstudio/booking-engine** **2.0.0** (pinned; lock in `booking-engine.lock.json`). The
 engine owns booking; this project owns the public design.
 
 Read before changing anything:
