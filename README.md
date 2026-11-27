@@ -29,7 +29,7 @@ white text (every main button, the signs, the chosen answer), line yellow on asp
 for headings, text and figures, Overpass Mono for small labels; one ornament, the guide sign.
 
 Booking runs on [`@profitstudio/booking-engine`](https://www.npmjs.com/package/@profitstudio/booking-engine)
-**2.0.0** (pinned) with your own Supabase project and Resend for email.
+**2.0.1** (pinned) with your own Supabase project and Resend for email.
 
 ## 1. Try it (no accounts needed)
 
