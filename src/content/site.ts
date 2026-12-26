@@ -39,9 +39,9 @@ export const siteContent = defineSiteContent({
           type: 'text',
           id: 'brand.wordmark',
           label: 'Name sign',
-          help: 'The name on the small sign in the header and, painted very large, in the footer. One or two short words read best.',
+          help: 'The name on the small sign in the header and, painted very large, in the footer. Up to 40 characters, so your full name fits.',
           default: 'Slow Lane',
-          maxLength: 20,
+          maxLength: 40,
           required: true,
         },
         {

@@ -124,6 +124,7 @@ hint: the person who will drive; under 18, a parent or guardian books. Proposed 
 
 ## Rules for future changes
 
+- **The business name goes in whole.** Never shorten it, cut it with an ellipsis or make it tiny to fit: up to 40 characters have their own setting. `src/lib/nameFit.ts` marks a longer name on `<html data-name="medium|long">`, and the end of `src/styles/site.css` sets it, header and footer. If you change the header, look at it with a long name at 320, 390, 768 and 1280 px.
 - **Content fields:** render values as text (never `dangerouslySetInnerHTML`), images from the resolved
   `src`/`alt`. Never rename or reuse a field id on a live site — add a new id. Sessions, prices,
   lengths, hours, the address, phone and email are NOT content: they come from the engine.
